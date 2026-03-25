@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from models.user import db
 
 class Course(db.Model):
@@ -11,7 +11,7 @@ class Course(db.Model):
     code = db.Column(db.String(20))
     instructor = db.Column(db.String(100))
     color = db.Column(db.String(20), default='#3498db')  # Default blue color
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     
     # Relationships
     tasks = db.relationship('Task', backref='course', lazy='dynamic', cascade='all, delete-orphan')

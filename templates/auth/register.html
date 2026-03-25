@@ -1,81 +1,128 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="row justify-content-center">
+<div class="row justify-content-center align-items-center min-vh-75 fade-in">
     <div class="col-md-6">
-        <div class="card">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">تسجيل حساب جديد</h4>
+        <div class="card border-0 shadow-lg overflow-hidden">
+            <div class="card-header bg-transparent border-0 pt-5 pb-3 text-center">
+                <div class="stats-icon mb-3 text-accent mx-auto">
+                    <i class="fas fa-rocket fa-2x"></i>
+                </div>
+                <h2 class="fw-bold text-gradient">انضم إلينا اليوم</h2>
+                <p class="text-secondary small">ابدأ رحلتك التعليمية المنظمة في دقائق</p>
             </div>
-            <div class="card-body">
-                <form method="POST" action="{{ url_for('auth.register') }}">
+
+            <div class="card-body px-lg-5 pb-5">
+                <form method="POST" action="{{ url_for('auth.register') }}" class="needs-validation" novalidate>
                     {{ form.hidden_tag() }}
-                    
-                    <div class="mb-3">
-                        {{ form.username.label(class="form-label") }}
-                        {% if form.username.errors %}
-                            {{ form.username(class="form-control is-invalid") }}
-                            <div class="invalid-feedback">
-                                {% for error in form.username.errors %}
+
+                    <div class="row">
+                        <div class="col-md-12 mb-4">
+                            <label class="form-label small text-uppercase fw-bold text-secondary">اسم المستخدم</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-primary"><i
+                                        class="fas fa-user"></i></span>
+                                {% if form.username.errors %}
+                                {{ form.username(class="form-control border-start-0 is-invalid", placeholder="اختر اسماً
+                                مميزاً") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.username.errors %}
                                     {{ error }}
-                                {% endfor %}
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                {{ form.username(class="form-control border-start-0", placeholder="اختر اسماً مميزاً")
+                                }}
+                                {% endif %}
                             </div>
-                        {% else %}
-                            {{ form.username(class="form-control") }}
-                        {% endif %}
-                    </div>
-                    
-                    <div class="mb-3">
-                        {{ form.email.label(class="form-label") }}
-                        {% if form.email.errors %}
-                            {{ form.email(class="form-control is-invalid") }}
-                            <div class="invalid-feedback">
-                                {% for error in form.email.errors %}
+                        </div>
+
+                        <div class="col-md-12 mb-4">
+                            <label class="form-label small text-uppercase fw-bold text-secondary">البريد
+                                الإلكتروني</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-primary"><i
+                                        class="fas fa-envelope"></i></span>
+                                {% if form.email.errors %}
+                                {{ form.email(class="form-control border-start-0 is-invalid",
+                                placeholder="name@example.com") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.email.errors %}
                                     {{ error }}
-                                {% endfor %}
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                {{ form.email(class="form-control border-start-0", placeholder="name@example.com") }}
+                                {% endif %}
                             </div>
-                        {% else %}
-                            {{ form.email(class="form-control") }}
-                        {% endif %}
-                    </div>
-                    
-                    <div class="mb-3">
-                        {{ form.password.label(class="form-label") }}
-                        {% if form.password.errors %}
-                            {{ form.password(class="form-control is-invalid") }}
-                            <div class="invalid-feedback">
-                                {% for error in form.password.errors %}
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label small text-uppercase fw-bold text-secondary">كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-primary"><i
+                                        class="fas fa-lock"></i></span>
+                                {% if form.password.errors %}
+                                {{ form.password(class="form-control border-start-0 is-invalid", placeholder="••••••••")
+                                }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.password.errors %}
                                     {{ error }}
-                                {% endfor %}
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                {{ form.password(class="form-control border-start-0", placeholder="••••••••") }}
+                                {% endif %}
                             </div>
-                        {% else %}
-                            {{ form.password(class="form-control") }}
-                        {% endif %}
-                    </div>
-                    
-                    <div class="mb-3">
-                        {{ form.password2.label(class="form-label") }}
-                        {% if form.password2.errors %}
-                            {{ form.password2(class="form-control is-invalid") }}
-                            <div class="invalid-feedback">
-                                {% for error in form.password2.errors %}
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label small text-uppercase fw-bold text-secondary">تأكيد كلمة
+                                المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-primary"><i
+                                        class="fas fa-shield-check"></i></span>
+                                {% if form.password2.errors %}
+                                {{ form.password2(class="form-control border-start-0 is-invalid",
+                                placeholder="••••••••") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.password2.errors %}
                                     {{ error }}
-                                {% endfor %}
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                {{ form.password2(class="form-control border-start-0", placeholder="••••••••") }}
+                                {% endif %}
                             </div>
-                        {% else %}
-                            {{ form.password2(class="form-control") }}
-                        {% endif %}
+                        </div>
                     </div>
-                    
-                    <div class="d-grid">
-                        {{ form.submit(class="btn btn-primary") }}
+
+                    <div class="d-grid mt-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold py-3 shadow-lg">
+                            <i class="fas fa-user-plus me-2"></i>إنشاء الحساب
+                        </button>
                     </div>
                 </form>
             </div>
-            <div class="card-footer text-center">
-                <p class="mb-0">لديك حساب بالفعل؟ <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a></p>
+
+            <div class="card-footer bg-transparent border-0 text-center pb-4">
+                <p class="text-secondary small">لديك حساب بالفعل؟ <a href="{{ url_for('auth.login') }}"
+                        class="text-primary fw-bold text-decoration-none">سجل دخولك من هنا</a></p>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .stats-icon {
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+        background: rgba(76, 201, 240, 0.1);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
 {% endblock %}

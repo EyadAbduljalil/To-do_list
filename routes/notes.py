@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
+from sqlalchemy import or_
 from models import db, Note, Course, Sharing, User
 from forms.note import NoteForm, ShareNoteForm
 
@@ -45,11 +46,18 @@ def new(course_id):
 def show(id):
     """Display a specific note."""
     # Check if the note belongs to the user or is shared with them
-    note = Note.query.join(Course).filter(
+    owned = Note.query.join(Course).filter(
         Note.id == id,
-        (Course.user_id == current_user.id) | 
-        (Sharing.note_id == id, Sharing.shared_with == current_user.id)
-    ).first_or_404()
+        Course.user_id == current_user.id
+    ).first()
+    shared = Note.query.join(Sharing, Sharing.note_id == Note.id).filter(
+        Note.id == id,
+        Sharing.shared_with == current_user.id
+    ).first()
+    note = owned or shared
+    if note is None:
+        from flask import abort
+        abort(404)
     
     # Get the owner of the note
     owner = User.query.join(Course).filter(Course.id == note.course_id).first()
@@ -59,7 +67,7 @@ def show(id):
     if owner.id == current_user.id:  # Only the owner can see who it's shared with
         shares = Sharing.query.filter_by(note_id=note.id).all()
         for share in shares:
-            user = User.query.get(share.shared_with)
+            user = db.session.get(User, share.shared_with)
             if user:
                 shared_with.append(user)
     
@@ -158,7 +166,7 @@ def share(id):
     shares = Sharing.query.filter_by(note_id=note.id).all()
     shared_users = []
     for share in shares:
-        user = User.query.get(share.shared_with)
+        user = db.session.get(User, share.shared_with)
         if user:
             shared_users.append(user)
     

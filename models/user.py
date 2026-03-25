@@ -1,7 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
-from datetime import datetime
+from datetime import datetime, timezone
 
 # Initialize SQLAlchemy
 db = SQLAlchemy()
@@ -14,8 +14,9 @@ class User(UserMixin, db.Model):
     username = db.Column(db.String(64), unique=True, nullable=False, index=True)
     email = db.Column(db.String(120), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(128), nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     profile_picture = db.Column(db.String(255))
+    bio = db.Column(db.String(500))
     
     # Relationships
     courses = db.relationship('Course', backref='user', lazy='dynamic', cascade='all, delete-orphan')

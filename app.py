@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, flash, redirect, url_for, request
+from flask import Flask, render_template, flash, redirect, url_for, request, make_response
 from flask_login import LoginManager, current_user, login_user, logout_user, login_required
 from werkzeug.utils import secure_filename
 from datetime import datetime
@@ -15,7 +15,7 @@ login_manager.login_message = 'الرجاء تسجيل الدخول للوصول
 @login_manager.user_loader
 def load_user(user_id):
     """Load user by ID."""
-    return User.query.get(int(user_id))
+    return db.session.get(User, int(user_id))
 
 def create_app(config_name='default'):
     """Create and configure the Flask application."""
@@ -54,10 +54,21 @@ def create_app(config_name='default'):
     def internal_server_error(e):
         return render_template('500.html'), 500
     
+    # Silence favicon 404 errors
+    @app.route('/favicon.ico')
+    def favicon():
+        return make_response('', 204)
+    
     # Shell context
     @app.shell_context_processor
     def make_shell_context():
         return dict(app=app, db=db, User=User, Course=Course, Task=Task, Note=Note, Sharing=Sharing)
+    
+    # Context processor to inject current datetime into all templates
+    @app.context_processor
+    def inject_now():
+        from datetime import datetime
+        return {'now': datetime.utcnow()}
     
     return app
 

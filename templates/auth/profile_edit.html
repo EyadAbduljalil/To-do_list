@@ -1,39 +1,67 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="row justify-content-center">
+<div class="row justify-content-center align-items-center min-vh-75 fade-in">
     <div class="col-md-6">
-        <div class="card shadow-lg rounded-4">
-            <div class="card-header bg-primary text-white text-center rounded-top-4">
-                <h4 class="mb-0">تعديل الملف الشخصي</h4>
+        <div class="card border-0 shadow-lg overflow-hidden">
+            <div class="card-header bg-transparent border-0 pt-5 pb-3 text-center">
+                <div class="stats-icon mb-3 text-warning mx-auto">
+                    <i class="fas fa-user-edit fa-2x"></i>
+                </div>
+                <h2 class="fw-bold text-gradient">تعديل البيانات</h2>
+                <p class="text-secondary small">قم بتحديث معلومات حسابك الأساسية</p>
             </div>
-            <div class="card-body">
-                <form method="POST">
+
+            <div class="card-body px-lg-5 pb-5">
+                <form method="POST" class="needs-validation" novalidate>
                     {{ form.hidden_tag() }}
 
-                    <div class="mb-3">
-                        {{ form.username.label(class="form-label") }}
-                        {{ form.username(class="form-control", placeholder="اسم المستخدم") }}
+                    <div class="mb-4">
+                        <label class="form-label small text-uppercase fw-bold text-secondary">اسم المستخدم</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-primary"><i
+                                    class="fas fa-user"></i></span>
+                            {{ form.username(class="form-control border-start-0", placeholder="اسم المستخدم الجديد") }}
+                        </div>
                         {% for error in form.username.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                        <div class="text-danger small mt-1">{{ error }}</div>
                         {% endfor %}
                     </div>
 
-                    <div class="mb-3">
-                        {{ form.email.label(class="form-label") }}
-                        {{ form.email(class="form-control", placeholder="البريد الإلكتروني") }}
+                    <div class="mb-4">
+                        <label class="form-label small text-uppercase fw-bold text-secondary">البريد الإلكتروني</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-primary"><i
+                                    class="fas fa-envelope"></i></span>
+                            {{ form.email(class="form-control border-start-0", placeholder="example@email.com") }}
+                        </div>
                         {% for error in form.email.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                        <div class="text-danger small mt-1">{{ error }}</div>
                         {% endfor %}
                     </div>
 
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ url_for('auth.profile') }}" class="btn btn-secondary">رجوع</a>
-                        <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+                    <div class="d-flex gap-3 mt-5">
+                        <a href="{{ url_for('auth.profile') }}"
+                            class="btn btn-outline-secondary btn-lg flex-grow-1 py-3 fw-bold">إلغاء</a>
+                        <button type="submit"
+                            class="btn btn-primary btn-lg flex-grow-1 py-3 fw-bold shadow-sm">حفظ</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .stats-icon {
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+        background: rgba(255, 193, 7, 0.1);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
 {% endblock %}

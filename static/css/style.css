@@ -1,184 +1,426 @@
-/* Custom styles for StudyTrack */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-/* General styles */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #4cc9f0;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f8f9fa;
+    font-family: 'Cairo', 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
 }
 
-/* Card styling */
-.card {
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
-    margin-bottom: 20px;
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
-.card:hover {
-    transform: translateY(-5px);
+/* Navbar Tuning */
+.navbar {
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
 }
 
-.card-header {
-    border-radius: 10px 10px 0 0 !important;
-    font-weight: bold;
-}
-
-/* Course cards */
-.course-card {
-    height: 100%;
-}
-
-.course-card .card-header {
-    color: white;
-}
-
-/* Task priority indicators */
-.priority-high {
-    border-right: 5px solid #dc3545;
-}
-
-.priority-medium {
-    border-right: 5px solid #ffc107;
-}
-
-.priority-low {
-    border-right: 5px solid #28a745;
-}
-
-/* Task status badges */
-.badge-pending {
-    background-color: #ffc107;
-    color: #212529;
-}
-
-.badge-in-progress {
-    background-color: #17a2b8;
-    color: white;
-}
-
-.badge-completed {
-    background-color: #28a745;
-    color: white;
-}
-
-/* Dashboard stats */
-.stats-card {
-    text-align: center;
-    padding: 15px;
-}
-
-.stats-card i {
-    font-size: 2rem;
-    margin-bottom: 10px;
-}
-
-.stats-card .stats-number {
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #4cc9f0, #4361ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-size: 1.5rem;
-    font-weight: bold;
 }
 
-/* Notes */
-.note-content {
-    white-space: pre-wrap;
-    max-height: 300px;
-    overflow-y: auto;
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin: 0 5px;
 }
 
-/* Forms */
-.form-container {
-    max-width: 800px;
-    margin: 0 auto;
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary) !important;
+    transform: translateY(-2px);
 }
 
-/* Custom buttons */
-.btn-floating {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    text-align: center;
-    font-size: 24px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .btn-floating {
-        width: 50px;
-        height: 50px;
-        font-size: 20px;
-        bottom: 20px;
-        right: 20px;
-    }
-}
-
-/* Dark mode support */
-.dark-mode {
-    background-color: #343a40;
-    color: #f8f9fa;
-}
-
-.dark-mode .card {
-    background-color: #454d55;
-    color: #f8f9fa;
-}
-
-.dark-mode .navbar {
-    background-color: #212529 !important;
-}
-
-.dark-mode .footer {
-    background-color: #212529 !important;
-    color: #f8f9fa;
-}
-
-/* تخصيص البطاقات */
+/* Cards & Components */
 .card {
-    border-radius: 10px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-bottom: 24px;
     overflow: hidden;
 }
 
-/* جعل الصورة الشخصية أكثر دقة */
-.card-header img {
-    border: 2px solid #fff;
-    margin-left: 10px;
-}
-
-/* تنسيق حقول الإدخال */
-.form-control {
-    border-radius: 5px;
-    padding: 10px;
-}
-
-/* تخصيص الأزرار */
-.btn {
-    border-radius: 5px;
-    padding: 10px 15px;
-}
-
-/* تحسين التنسيق العام */
-.card-body {
-    padding: 30px;
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+    border-color: rgba(67, 97, 238, 0.5);
 }
 
 .card-header {
-    background-color: #007bff;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.5rem;
+    font-weight: 700;
 }
 
-.card-body input,
-.card-body select,
-.card-body textarea {
-    font-size: 16px;
+.card-body {
+    padding: 1.5rem;
 }
 
-/* إضافة تأثيرات عند التفاعل */
+/* Inputs & Forms */
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-primary) !important;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+/* منع الخلفية البيضاء عند autofill */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus,
+.form-select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px #1e293b inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--text-primary);
+}
+
 .form-control:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
+    color: var(--text-primary) !important;
 }
+
+label {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+    filter: brightness(1.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* Dashboard Stats */
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 10px 0;
+    background: linear-gradient(to bottom, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Footer */
+footer {
+    background: transparent !important;
+    border-top: 1px solid var(--glass-border);
+    padding: 3rem 0 !important;
+    margin-top: 5rem;
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* RTL Specific Fixes */
+[dir="rtl"] .ms-auto {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* ============================================================
+   Dark Mode Fixes — نصوص الجداول والعناصر
+   ============================================================ */
+
+/* الجداول */
+.table {
+    color: var(--text-primary) !important;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.table th {
+    color: var(--text-secondary) !important;
+    font-weight: 600;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* إصلاح bg-white bg-opacity-5 على الخلفية الداكنة */
+.bg-white.bg-opacity-5 {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* card-header — جعل العناوين والأيقونات أكثر وضوحاً */
+.card-header h5,
+.card-header h4,
+.card-header h3 {
+    color: var(--text-primary) !important;
+}
+
+.table td {
+    color: var(--text-primary) !important;
+    border-color: rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--text-primary) !important;
+}
+
+/* القوائم المنسدلة (Dropdowns) */
+.dropdown-menu {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-item {
+    color: var(--text-primary) !important;
+    border-radius: 8px;
+    margin: 2px 6px;
+    padding: 0.55rem 1rem;
+    transition: background 0.2s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: rgba(67, 97, 238, 0.2) !important;
+    color: #fff !important;
+}
+
+.dropdown-item.disabled {
+    color: var(--text-secondary) !important;
+    opacity: 0.5;
+}
+
+.dropdown-header {
+    color: var(--text-secondary) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 1rem;
+}
+
+.dropdown-divider {
+    border-color: var(--glass-border) !important;
+}
+
+/* النوافذ المنبثقة (Modals) */
+.modal-content {
+    background: rgba(15, 23, 42, 0.97) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 20px !important;
+    color: var(--text-primary) !important;
+}
+
+.modal-header {
+    border-bottom-color: var(--glass-border) !important;
+}
+
+.modal-footer {
+    border-top-color: var(--glass-border) !important;
+}
+
+.modal-title {
+    color: var(--text-primary) !important;
+}
+
+.modal-body {
+    color: var(--text-primary) !important;
+}
+
+.modal-body .text-secondary,
+.modal-body .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* حقول الإدخال — placeholder */
+.form-control::placeholder {
+    color: var(--text-secondary) !important;
+    opacity: 0.6;
+}
+
+.form-select {
+    color: var(--text-primary) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.form-select option {
+    background-color: #1e293b !important;
+    color: var(--text-primary) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--text-primary) !important;
+}
+
+/* قوائم list-group */
+.list-group-item {
+    color: var(--text-primary) !important;
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.list-group-item-action:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-primary) !important;
+}
+
+/* النصوص العامة داخل الـ cards */
+.card-body p,
+.card-body span,
+.card-body div,
+.card-body small {
+    color: var(--text-primary);
+}
+
+.card-body .text-secondary,
+.card-body .text-muted,
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* Breadcrumb */
+.breadcrumb-item a {
+    color: var(--accent-color) !important;
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: var(--text-secondary) !important;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--text-secondary) !important;
+}
+
+/* Badges */
+.badge.bg-white {
+    color: #0f172a !important;
+}
+
+/* Progress bar track */
+.progress {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-radius: 8px;
+}
+
+/* Alert messages */
+.alert {
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid var(--glass-border) !important;
+}
+
+/* زر الإغلاق */
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* زر btn-light في الوضع الداكن */
+.btn-light {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: var(--text-primary) !important;
+}
+
+.btn-light:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+}
+
+/* Navbar Toggler Icon */
+.navbar-toggler {
+    border-color: var(--glass-border) !important;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* عناوين الأقسام الصغيرة */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+}
+
+small {
+    color: var(--text-secondary);
+}
+

@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-center text-center fade-in" style="min-height: 60vh;">
+    <div class="glass-panel p-5">
+        <div class="mb-4" style="font-size: 5rem; line-height: 1; background: linear-gradient(135deg, var(--danger), #ff6b6b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900;">
+            500
+        </div>
+        <h2 class="fw-bold mb-3">خطأ في الخادم</h2>
+        <p class="text-secondary mb-4">حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.</p>
+        <a href="{{ url_for('main.index') }}" class="btn btn-primary px-5 py-2">
+            <i class="fas fa-home me-2"></i>العودة للرئيسية
+        </a>
+    </div>
+</div>
+{% endblock %}

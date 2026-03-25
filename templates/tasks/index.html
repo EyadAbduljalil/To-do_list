@@ -1,18 +1,26 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="row">
+<div class="row fade-in" style="position: relative; z-index: 200;">
     <div class="col-md-12 mb-4">
-        <div class="d-flex justify-content-between align-items-center">
-            <h1>المهام</h1>
-            <div class="dropdown">
-                <button class="btn btn-success dropdown-toggle" type="button" id="addTaskDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-plus me-1"></i>إضافة مهمة جديدة
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <h1 class="h2 fw-bold text-gradient">مهامي الدراسية</h1>
+            <div class="dropdown" style="position: relative; z-index: 1050;">
+                <button class="btn btn-primary btn-lg shadow-sm dropdown-toggle" type="button" id="addTaskDropdown"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-plus-circle me-1"></i>إضافة مهمة جديدة
                 </button>
-                <ul class="dropdown-menu" aria-labelledby="addTaskDropdown">
+                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" aria-labelledby="addTaskDropdown">
+                    <li class="dropdown-header">اختر المقرر الدراسي</li>
                     {% for course in courses %}
-                    <li><a class="dropdown-item" href="{{ url_for('tasks.new', course_id=course.id) }}">{{ course.title }}</a></li>
+                    <li><a class="dropdown-item py-2" href="{{ url_for('tasks.new', course_id=course.id) }}">
+                            <i class="fas fa-circle me-2" style="color: {{ course.color }}; font-size: 0.6rem;"></i>{{
+                            course.title }}
+                        </a></li>
                     {% endfor %}
+                    {% if not courses %}
+                    <li><a class="dropdown-item disabled" href="#">يجب إضافة مقرر أولاً</a></li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
@@ -20,114 +28,136 @@
 </div>
 
 <!-- Filters -->
-<div class="card mb-4">
-    <div class="card-header bg-light">
-        <h5 class="mb-0">تصفية المهام</h5>
+<div class="card mb-5 border-0 shadow-sm" style="position: relative; z-index: 1;">
+    <div class="card-header bg-transparent border-0 pt-4 px-4">
+        <h5 class="mb-0 fw-bold"><i class="fas fa-filter me-2 text-primary"></i>تصفية المهام</h5>
     </div>
-    <div class="card-body">
+    <div class="card-body p-4">
         <form method="GET" action="{{ url_for('tasks.index') }}" class="row g-3">
-            <div class="col-md-4">
-                <label for="status" class="form-label">الحالة</label>
-                <select name="status" id="status" class="form-select">
-                    <option value="all" {% if current_filters.status == 'all' %}selected{% endif %}>الكل</option>
-                    <option value="pending" {% if current_filters.status == 'pending' %}selected{% endif %}>قيد الانتظار</option>
-                    <option value="in_progress" {% if current_filters.status == 'in_progress' %}selected{% endif %}>قيد التنفيذ</option>
-                    <option value="completed" {% if current_filters.status == 'completed' %}selected{% endif %}>مكتملة</option>
+            <div class="col-md-3">
+                <label class="form-label small text-secondary">الحالة</label>
+                <select name="status" class="form-select bg-transparent">
+                    <option value="all" {% if current_filters.status=='all' %}selected{% endif %}>جميع الحالات</option>
+                    <option value="pending" {% if current_filters.status=='pending' %}selected{% endif %}>قيد الانتظار
+                    </option>
+                    <option value="in_progress" {% if current_filters.status=='in_progress' %}selected{% endif %}>قيد
+                        التنفيذ</option>
+                    <option value="completed" {% if current_filters.status=='completed' %}selected{% endif %}>مكتملة
+                    </option>
                 </select>
             </div>
-            <div class="col-md-4">
-                <label for="priority" class="form-label">الأولوية</label>
-                <select name="priority" id="priority" class="form-select">
-                    <option value="all" {% if current_filters.priority == 'all' %}selected{% endif %}>الكل</option>
-                    <option value="low" {% if current_filters.priority == 'low' %}selected{% endif %}>منخفضة</option>
-                    <option value="medium" {% if current_filters.priority == 'medium' %}selected{% endif %}>متوسطة</option>
-                    <option value="high" {% if current_filters.priority == 'high' %}selected{% endif %}>عالية</option>
+            <div class="col-md-3">
+                <label class="form-label small text-secondary">الأولوية</label>
+                <select name="priority" class="form-select bg-transparent">
+                    <option value="all" {% if current_filters.priority=='all' %}selected{% endif %}>جميع الأولويات
+                    </option>
+                    <option value="low" {% if current_filters.priority=='low' %}selected{% endif %}>منخفضة</option>
+                    <option value="medium" {% if current_filters.priority=='medium' %}selected{% endif %}>متوسطة
+                    </option>
+                    <option value="high" {% if current_filters.priority=='high' %}selected{% endif %}>عالية</option>
                 </select>
             </div>
-            <div class="col-md-4">
-                <label for="course_id" class="form-label">المقرر</label>
-                <select name="course_id" id="course_id" class="form-select">
-                    <option value="all" {% if current_filters.course_id == 'all' %}selected{% endif %}>الكل</option>
+            <div class="col-md-3">
+                <label class="form-label small text-secondary">المقرر الدراسي</label>
+                <select name="course_id" class="form-select bg-transparent">
+                    <option value="all" {% if current_filters.course_id=='all' %}selected{% endif %}>جميع المقررات
+                    </option>
                     {% for course in courses %}
-                    <option value="{{ course.id }}" {% if current_filters.course_id|string == course.id|string %}selected{% endif %}>{{ course.title }}</option>
+                    <option value="{{ course.id }}" {% if current_filters.course_id|string==course.id|string
+                        %}selected{% endif %}>{{ course.title }}</option>
                     {% endfor %}
                 </select>
             </div>
-            <div class="col-12 text-center">
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-filter me-1"></i>تصفية
-                </button>
-                <a href="{{ url_for('tasks.index') }}" class="btn btn-secondary">
-                    <i class="fas fa-redo me-1"></i>إعادة ضبط
-                </a>
+            <div class="col-md-3 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">تطبيق</button>
+                <a href="{{ url_for('tasks.index') }}" class="btn btn-outline-secondary px-3" title="إعادة ضبط"><i
+                        class="fas fa-undo"></i></a>
             </div>
         </form>
     </div>
 </div>
 
 {% if tasks %}
-<div class="card">
-    <div class="card-header bg-primary text-white">
-        <h5 class="mb-0">قائمة المهام</h5>
-    </div>
-    <div class="card-body">
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table table-hover">
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-white bg-opacity-5">
                     <tr>
-                        <th>المهمة</th>
-                        <th>المقرر</th>
-                        <th>تاريخ الاستحقاق</th>
-                        <th>الأولوية</th>
-                        <th>الحالة</th>
-                        <th>الإجراءات</th>
+                        <th class="ps-4 py-3 border-0">المهمة</th>
+                        <th class="py-3 border-0">المقرر</th>
+                        <th class="py-3 border-0">الموعد النهائي</th>
+                        <th class="py-3 border-0 text-center">الأولوية</th>
+                        <th class="py-3 border-0 text-center">الحالة</th>
+                        <th class="pe-4 py-3 border-0 text-end">الإجراءات</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for task in tasks %}
-                    <tr class="priority-{{ task.priority }}">
-                        <td>
-                            <a href="{{ url_for('tasks.show', id=task.id) }}">{{ task.title }}</a>
+                    <tr class="fade-in">
+                        <td class="ps-4 py-3">
+                            <div class="fw-bold">{{ task.title }}</div>
                             {% if task.description %}
-                            <i class="fas fa-info-circle text-muted ms-1" data-bs-toggle="tooltip" title="{{ task.description }}"></i>
+                            <div class="small text-muted text-truncate" style="max-width: 200px;">{{ task.description }}
+                            </div>
                             {% endif %}
                         </td>
                         <td>
-                            <a href="{{ url_for('courses.show', id=task.course.id) }}" style="color: {{ task.course.color }}">
+                            <span class="badge rounded-pill px-3"
+                                style="background: {{ task.course.color }}20; color: {{ task.course.color }}; border: 1px solid {{ task.course.color }}30;">
                                 {{ task.course.title }}
-                            </a>
+                            </span>
                         </td>
-                        <td>{{ task.due_date.strftime('%Y-%m-%d %H:%M') }}</td>
-                        <td>
+                        <td class="small">
+                            <i class="fas fa-clock-o me-1 opacity-50"></i>
+                            {{ task.due_date.strftime('%Y-%m-%d %H:%M') }}
+                        </td>
+                        <td class="text-center">
                             {% if task.priority == 'high' %}
-                            <span class="badge bg-danger">عالية</span>
+                            <span class="text-danger fw-bold small">عالية</span>
                             {% elif task.priority == 'medium' %}
-                            <span class="badge bg-warning text-dark">متوسطة</span>
+                            <span class="text-warning fw-bold small">متوسطة</span>
                             {% else %}
-                            <span class="badge bg-success">منخفضة</span>
+                            <span class="text-success fw-bold small">منخفضة</span>
                             {% endif %}
                         </td>
-                        <td>
+                        <td class="text-center">
                             <div class="dropdown">
-                                <button class="btn btn-sm dropdown-toggle {% if task.status == 'pending' %}btn-warning{% elif task.status == 'in_progress' %}btn-info{% else %}btn-success{% endif %}" type="button" data-bs-toggle="dropdown">
-                                    {% if task.status == 'pending' %}قيد الانتظار{% elif task.status == 'in_progress' %}قيد التنفيذ{% else %}مكتملة{% endif %}
+                                <button class="btn btn-sm btn-glass dropdown-toggle px-3" type="button"
+                                    data-bs-toggle="dropdown">
+                                    {% if task.status == 'pending' %}
+                                    <span class="text-warning"><i class="fas fa-circle-dot me-1"></i>قيد الانتظار</span>
+                                    {% elif task.status == 'in_progress' %}
+                                    <span class="text-info"><i class="fas fa-spinner fa-spin me-1"></i>قيد
+                                        التنفيذ</span>
+                                    {% else %}
+                                    <span class="text-success"><i class="fas fa-check-circle me-1"></i>مكتملة</span>
+                                    {% endif %}
                                 </button>
-                                <ul class="dropdown-menu">
-                                    <li><button class="dropdown-item status-update-btn" data-task-id="{{ task.id }}" data-status="pending">قيد الانتظار</button></li>
-                                    <li><button class="dropdown-item status-update-btn" data-task-id="{{ task.id }}" data-status="in_progress">قيد التنفيذ</button></li>
-                                    <li><button class="dropdown-item status-update-btn" data-task-id="{{ task.id }}" data-status="completed">مكتملة</button></li>
+                                <ul class="dropdown-menu shadow-lg border-0">
+                                    <li><button class="dropdown-item status-update-btn" data-task-id="{{ task.id }}"
+                                            data-status="pending">قيد الانتظار</button></li>
+                                    <li><button class="dropdown-item status-update-btn" data-task-id="{{ task.id }}"
+                                            data-status="in_progress">قيد التنفيذ</button></li>
+                                    <li><button class="dropdown-item status-update-btn" data-task-id="{{ task.id }}"
+                                            data-status="completed">مكتملة</button></li>
                                 </ul>
                             </div>
-                            <form id="status-form-{{ task.id }}" action="{{ url_for('tasks.update_status', id=task.id) }}" method="POST" style="display: none;">
+                            <form id="status-form-{{ task.id }}"
+                                action="{{ url_for('tasks.update_status', id=task.id) }}" method="POST"
+                                style="display: none;">
                                 <input type="hidden" name="status" value="">
                             </form>
                         </td>
-                        <td>
-                            <div class="btn-group" role="group">
-                                <a href="{{ url_for('tasks.edit', id=task.id) }}" class="btn btn-warning btn-sm">
+                        <td class="pe-4 text-end">
+                            <div class="btn-group">
+                                <a href="{{ url_for('tasks.edit', id=task.id) }}"
+                                    class="btn btn-outline-warning btn-sm border-0" title="تعديل">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteTaskModal" data-task-id="{{ task.id }}" data-task-title="{{ task.title }}">
+                                <button type="button" class="btn btn-outline-danger btn-sm border-0"
+                                    data-bs-toggle="modal" data-bs-target="#deleteTaskModal"
+                                    data-task-id="{{ task.id }}" data-task-title="{{ task.title }}" title="حذف">
                                     <i class="fas fa-trash-alt"></i>
                                 </button>
                             </div>
@@ -140,30 +170,34 @@
     </div>
 </div>
 
-<!-- Global Delete Modal -->
+<!-- Delete Confirmation Modal -->
 <div class="modal fade" id="deleteTaskModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <form method="POST" id="deleteTaskForm">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">تأكيد الحذف</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">تأكيد حذف المهمة</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+            </div>
+            <div class="modal-body py-4">
+                هل أنت متأكد من رغبتك في حذف المهمة <strong id="taskTitle" class="text-danger"></strong>؟
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">إلغاء</button>
+                <form method="POST" id="deleteTaskForm">
+                    <button type="submit" class="btn btn-danger px-4">حذف المهمة</button>
+                </form>
+            </div>
         </div>
-        <div class="modal-body">
-          <p>هل أنت متأكد من رغبتك في حذف المهمة <strong id="taskTitle"></strong>؟</p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-          <button type="submit" class="btn btn-danger">حذف</button>
-        </div>
-      </div>
-    </form>
-  </div>
+    </div>
 </div>
 
 {% else %}
-<div class="alert alert-info">
-    <p>لا توجد مهام تطابق معايير التصفية. قم بتغيير المعايير أو إضافة مهام جديدة.</p>
+<div class="glass-panel p-5 text-center fade-in">
+    <div class="stats-icon mb-4 mx-auto text-primary">
+        <i class="fas fa-tasks fa-3x"></i>
+    </div>
+    <h3>لا توجد مهام بعد</h3>
+    <p class="text-secondary">ابدأ بتنظيم يومك الدراسي عبر إضافة أول مهمة لك.</p>
 </div>
 {% endif %}
 {% endblock %}
@@ -171,17 +205,45 @@
 {% block scripts %}
 {{ super() }}
 <script>
+    // Delete Modal Logic
     const deleteTaskModal = document.getElementById('deleteTaskModal');
-    deleteTaskModal.addEventListener('show.bs.modal', function (event) {
-        const button = event.relatedTarget;
-        const taskId = button.getAttribute('data-task-id');
-        const taskTitle = button.getAttribute('data-task-title');
+    if (deleteTaskModal) {
+        deleteTaskModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const taskId = button.getAttribute('data-task-id');
+            const taskTitle = button.getAttribute('data-task-title');
 
-        const form = document.getElementById('deleteTaskForm');
-        const titleSpan = document.getElementById('taskTitle');
+            const form = document.getElementById('deleteTaskForm');
+            const titleSpan = document.getElementById('taskTitle');
 
-        form.action = `/tasks/${taskId}/delete`;
-        titleSpan.textContent = taskTitle;
+            form.action = `/tasks/${taskId}/delete`;
+            titleSpan.textContent = taskTitle;
+        });
+    }
+
+    // Status Update Logic
+    document.querySelectorAll('.status-update-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const taskId = this.getAttribute('data-task-id');
+            const status = this.getAttribute('data-status');
+            const form = document.getElementById(`status-form-${taskId}`);
+            form.querySelector('input[name="status"]').value = status;
+            form.submit();
+        });
     });
 </script>
+
+<style>
+    .btn-glass {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+
+    .btn-glass:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+</style>
 {% endblock %}

@@ -1,6 +1,77 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<h1>إحصائيات المستخدم</h1>
-<p>هنا يتم عرض بعض البيانات والإحصائيات المتعلقة بالدورات، المهام والملاحظات.</p>
+<div class="row fade-in">
+    <div class="col-md-12 mb-4">
+        <h1 class="h2 fw-bold text-gradient">إحصائيات التعلم</h1>
+        <p class="text-secondary">تحليل مفصل لأدائك وتقدمك الدراسي عبر كافة المقررات.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-7">
+        <div class="card h-100 border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-4"><i class="fas fa-chart-bar me-2 text-primary"></i>توزيع المهام حسب المقرر</h5>
+            <div class="glass-panel p-5 text-center opacity-75">
+                <i class="fas fa-chart-pie fa-4x mb-3 text-secondary"></i>
+                <p>مخطط بياني تفاعلي قيد التطوير...</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100 border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-4"><i class="fas fa-bullseye me-2 text-accent"></i>أهداف الإنجاز</h5>
+            <ul class="list-unstyled">
+                <li class="mb-4">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small">اكتمال المنهج العام</span>
+                        <span class="small fw-bold">65%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-primary" style="width: 65%"></div>
+                    </div>
+                </li>
+                <li class="mb-4">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small">سرعة إنجاز المهام</span>
+                        <span class="small fw-bold">80%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: 80%"></div>
+                    </div>
+                </li>
+                <li class="mb-0">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small">الالتزام بالمواعيد</span>
+                        <span class="small fw-bold">92%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-info" style="width: 92%"></div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="glass-panel p-4 text-center">
+            <div class="stats-number text-primary mb-1">12</div>
+            <div class="small text-secondary">ساعات الدراسة هذا الأسبوع</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-panel p-4 text-center">
+            <div class="stats-number text-success mb-1">5</div>
+            <div class="small text-secondary">مقررات نشطة</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-panel p-4 text-center">
+            <div class="stats-number text-accent mb-1">24</div>
+            <div class="small text-secondary">ملاحظة مسجلة</div>
+        </div>
+    </div>
+</div>
 {% endblock %}

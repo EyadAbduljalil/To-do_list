@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from models.user import db
 
 class Task(db.Model):
@@ -12,7 +12,7 @@ class Task(db.Model):
     due_date = db.Column(db.DateTime, nullable=False)
     priority = db.Column(db.String(20), default='medium')  # low, medium, high
     status = db.Column(db.String(20), default='pending')  # pending, in_progress, completed
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     
     def __init__(self, course_id, title, due_date, description=None, priority='medium', status='pending'):
         self.course_id = course_id
